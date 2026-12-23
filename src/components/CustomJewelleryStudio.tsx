@@ -100,31 +100,31 @@ export function CustomJewelleryStudio() {
       className="scroll-mt-32 border border-[#e9e4ea] bg-white p-5 sm:p-7"
       aria-labelledby="custom-design-title"
     >
-      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#846a8e]">
+      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#9F804B]">
         DESIGNED AROUND YOUR IDEA
       </p>
       <h2
         id="custom-design-title"
-        className="mt-2 font-serif text-2xl text-[#29242b]"
+        className="mt-2 font-serif text-2xl text-[#252525]"
       >
         Custom Jewellery Studio
       </h2>
-      <p className="mt-2 text-xs leading-5 text-[#716a75]">
+      <p className="mt-2 text-xs leading-5 text-[#6E6A64]">
         Describe the piece you have in mind. You can preview a reference image
         here; this site does not upload or store it.
       </p>
       <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Your name
           <input
             required
             autoComplete="name"
             value={fields.name}
             onChange={(event) => update("name", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Phone number
           <input
             required
@@ -132,39 +132,39 @@ export function CustomJewelleryStudio() {
             autoComplete="tel"
             value={fields.phone}
             onChange={(event) => update("phone", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Occasion
           <input
             value={fields.occasion}
             onChange={(event) => update("occasion", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
             placeholder="Optional"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Jewellery type
           <input
             value={fields.jewelleryType}
             onChange={(event) =>
               update("jewelleryType", event.currentTarget.value)
             }
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
             placeholder="Ring, pendant, necklace..."
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53] sm:col-span-2">
+        <label className="grid gap-1.5 text-[11px] text-[#494743] sm:col-span-2">
           Budget or range
           <input
             value={fields.budget}
             onChange={(event) => update("budget", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
             placeholder="Optional"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53] sm:col-span-2">
+        <label className="grid gap-1.5 text-[11px] text-[#494743] sm:col-span-2">
           Describe your design
           <textarea
             required
@@ -173,12 +173,12 @@ export function CustomJewelleryStudio() {
             onChange={(event) =>
               update("description", event.currentTarget.value)
             }
-            className="resize-y border-b border-[#dcd6de] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#43224e]"
+            className="resize-y border-b border-[#D7D0C4] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#101B32]"
             placeholder="Share materials, style references or details important to you."
           />
         </label>
         <div className="sm:col-span-2">
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-[#ded9df] px-4 text-xs text-[#43224e] hover:bg-[#faf8fb]">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-[#D7D0C4] px-4 text-xs text-[#101B32] hover:bg-[#FAF8F3]">
             <ImagePlus size={16} />
             Choose reference image
             <input
@@ -208,7 +208,7 @@ export function CustomJewelleryStudio() {
                 type="button"
                 onClick={() => setReferenceImage(null)}
                 aria-label="Remove reference image"
-                className="absolute -right-3 -top-3 grid size-8 place-items-center rounded-full bg-white text-[#43224e] shadow"
+                className="absolute -right-3 -top-3 grid size-8 place-items-center rounded-full bg-white text-[#101B32] shadow"
               >
                 <X size={16} />
               </button>
@@ -217,14 +217,14 @@ export function CustomJewelleryStudio() {
         </div>
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#43224e] px-5 text-xs text-white sm:justify-self-start"
+          className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#101B32] px-5 text-xs text-white sm:justify-self-start"
         >
           Prepare custom enquiry <MessageCircle size={15} />
         </button>
       </form>
       {submitted && (
         <div
-          className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#eeeaf0] pt-4"
+          className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#E5E0D6] pt-4"
           role="status"
         >
           <p className="text-xs leading-5 text-[#5d5661]">
@@ -235,7 +235,7 @@ export function CustomJewelleryStudio() {
           <button
             type="button"
             onClick={copyBrief}
-            className="inline-flex items-center gap-1.5 text-[11px] text-[#43224e]"
+            className="inline-flex items-center gap-1.5 text-[11px] text-[#101B32]"
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? "Copied" : "Copy brief"}

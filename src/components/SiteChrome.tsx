@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -8,6 +8,7 @@ import {
   Scale,
   Search,
   ShoppingBag,
+  UserRound,
   X,
 } from "lucide-react";
 import { SHOP_CONFIG } from "../config";
@@ -33,8 +34,8 @@ interface FooterProps {
 
 export function Announcement({ message }: { message?: string }) {
   return (
-    <div className="bg-[#3e214a] px-4 py-0.5 text-center text-[9px] font-medium tracking-[0.16em] text-white sm:text-[10px]">
-      {message || "A CONSIDERED COLLECTION · WATTAMWAR JEWELLERS"}
+    <div className="bg-[#101B32] px-4 py-0.5 text-center text-[9px] font-medium tracking-[0.16em] text-white sm:text-[10px]">
+      {(message || "A CONSIDERED COLLECTION · SOUL SHINE JEWELS LLP").replace(/Wattamwar Jewellers/gi, "Soul Shine Jewels LLP")}
     </div>
   );
 }
@@ -59,7 +60,7 @@ export function Header({
 
   function searchField() {
     return (
-      <label className="flex h-10 items-center gap-2 border-b border-[#ded9e0] px-2 text-[#756c78] focus-within:border-[#4a2c55]">
+      <label className="flex h-10 items-center gap-2 border-b border-[#ded9e0] px-2 text-[#756c78] focus-within:border-[#101B32]">
         <Search size={16} aria-hidden="true" />
         <span className="sr-only">Search jewellery</span>
         <input
@@ -69,7 +70,7 @@ export function Header({
             if (event.key === "Enter") onSearchSubmit();
           }}
           placeholder="Search jewellery"
-          className="min-w-0 flex-1 bg-transparent text-xs text-[#29242b] outline-none placeholder:text-[#928a95]"
+          className="min-w-0 flex-1 bg-transparent text-xs text-[#252525] outline-none placeholder:text-[#928a95]"
         />
         {search && (
           <button
@@ -85,38 +86,39 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e8dfcf] bg-[#fffdfa]/95 shadow-[0_2px_12px_rgba(45,31,49,0.04)] backdrop-blur-md">
-      <div className="mx-auto grid max-w-[1480px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2 sm:px-7 lg:grid-cols-[1fr_minmax(240px,470px)_1fr] lg:px-12">
+    <header className="sticky top-0 z-40 border-b border-[#E4DCCB] bg-[#FAF8F3]/95 shadow-[0_2px_12px_rgba(45,31,49,0.04)] backdrop-blur-md">
+      <div className="mx-auto grid max-w-[1480px] grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:grid-cols-[1fr_auto_1fr] sm:px-7 lg:grid-cols-[1fr_minmax(240px,470px)_1fr] lg:px-12">
         <button
           type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
-          className="flex size-10 items-center justify-center text-[#43224e] hover:bg-[#f5f1f6] lg:hidden"
+          className="flex size-10 items-center justify-center text-[#101B32] hover:bg-[#f5f1f6] lg:hidden"
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <Link
           to="/"
-          aria-label="Wattamwar Jewellers home"
-          className="col-start-2 row-start-1 grid justify-items-center place-content-center leading-none lg:col-start-1 lg:justify-self-start"
+          aria-label="Soul Shine Jewels LLP home"
+          className="col-start-2 row-start-1 grid min-w-0 justify-items-center place-content-center text-center font-serif text-[13px] leading-[1.1] tracking-[0.01em] text-[#9F804B] sm:max-w-none sm:text-[18px] lg:col-start-1 lg:justify-self-start lg:text-left"
         >
-          <span className="font-serif text-[18px] tracking-wide text-[#a88443] sm:text-[25px]">
-            {SHOP_CONFIG.name}
-          </span>
+          Soul Shine Jewels LLP
         </Link>
         <div className="hidden lg:block">{searchField()}</div>
-        <div className="col-start-3 row-start-1 flex items-center justify-self-end gap-3 sm:gap-5">
-          <Link to="/cart" aria-label={`Shopping bag, ${cartCount} items`} className="relative grid size-9 place-items-center text-[#43224e] hover:text-[#7b6185]"><ShoppingBag size={18} strokeWidth={1.6}/>{cartCount > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#4a2c55] text-[9px] text-white">{cartCount}</span>}</Link>
-          <Link to="/account" aria-label="Customer account" className="hidden text-[10px] text-[#43224e] md:block">Account</Link>
+        <div className="col-start-3 row-start-1 flex items-center justify-self-end gap-1 sm:gap-3 lg:gap-5">
+          <Link to="/cart" aria-label={`Shopping bag, ${cartCount} items`} className="relative grid size-9 place-items-center text-[#101B32] hover:text-[#56647A]"><ShoppingBag size={18} strokeWidth={1.6}/>{cartCount > 0 && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#101B32] text-[9px] text-white">{cartCount}</span>}</Link>
+          <Link to="/account" aria-label="Customer account" className="grid size-9 place-items-center text-[#101B32] hover:text-[#34435B]">
+            <UserRound size={18} strokeWidth={1.6} aria-hidden="true" />
+            <span className="sr-only">Account</span>
+          </Link>
           <Link
             to="/compare"
             aria-label={`Compare products, ${compareIds.length} selected`}
-            className="relative grid size-9 place-items-center text-[#43224e] hover:text-[#7b6185]"
+            className="relative grid size-9 place-items-center text-[#101B32] hover:text-[#56647A]"
           >
             <Scale size={18} strokeWidth={1.6} />
             {compareIds.length > 0 && (
-              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#4a2c55] text-[9px] text-white">
+              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#101B32] text-[9px] text-white">
                 {compareIds.length}
               </span>
             )}
@@ -124,11 +126,11 @@ export function Header({
           <Link
             to="/wishlist"
             aria-label={`My Jewellery Box, ${wishlistCount} saved items`}
-            className="relative grid size-9 place-items-center text-[#43224e] hover:text-[#7b6185]"
+            className="relative grid size-9 place-items-center text-[#101B32] hover:text-[#56647A]"
           >
             <Heart size={18} strokeWidth={1.6} />
             {wishlistCount > 0 && (
-              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#4a2c55] text-[9px] text-white">
+              <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-[#101B32] text-[9px] text-white">
                 {wishlistCount}
               </span>
             )}
@@ -136,21 +138,21 @@ export function Header({
           {SHOP_CONFIG.phone ? (
             <a
               href={`tel:${SHOP_CONFIG.phone.replace(/[^\d+]/g, "")}`}
-              className="hidden items-center gap-2 text-[11px] text-[#43224e] sm:flex"
+              className="hidden items-center gap-2 text-[11px] text-[#101B32] sm:flex"
             >
               <Phone size={15} /> {SHOP_CONFIG.phone}
             </a>
           ) : (
             <Link
               to="/contact"
-              className="hidden items-center gap-2 text-[11px] text-[#43224e] sm:flex"
+              className="hidden items-center gap-2 text-[11px] text-[#101B32] sm:flex"
             >
               <Phone size={15} /> Contact
             </Link>
           )}
         </div>
       </div>
-      <div className="border-y border-[#3e214a] bg-[#3e214a]">
+      <div className="border-y border-[#101B32] bg-[#101B32]">
         <nav
           aria-label="Main navigation"
           className="mx-auto hidden max-w-[1480px] flex-wrap items-center justify-center gap-x-7 gap-y-2 border-b border-[#c6ad7b]/35 px-6 py-2 lg:flex"
@@ -181,9 +183,9 @@ export function Header({
           </Link>
           <details className="group relative">
             <summary className="cursor-pointer list-none text-[10px] text-white/80 hover:text-white">Shop by category <span aria-hidden="true">⌄</span></summary>
-            <div className="absolute left-1/2 top-full z-50 mt-3 grid w-64 -translate-x-1/2 grid-cols-2 gap-1 border border-[#ece6ed] bg-white p-3 text-[#43224e] shadow-xl">
+            <div className="absolute left-1/2 top-full z-50 mt-3 grid w-64 -translate-x-1/2 grid-cols-2 gap-1 border border-[#ece6ed] bg-white p-3 text-[#101B32] shadow-xl">
               {categories.filter((item) => item.value !== "all").map((item) => (
-                <button key={item.value} type="button" aria-current={category === item.value ? "page" : undefined} onClick={() => selectCategory(item.value)} className={`px-3 py-2 text-left text-xs hover:bg-[#f8f5f8] ${category === item.value ? "font-semibold text-[#43224e]" : "text-[#5f5663]"}`}>
+                <button key={item.value} type="button" aria-current={category === item.value ? "page" : undefined} onClick={() => selectCategory(item.value)} className={`px-3 py-2 text-left text-xs hover:bg-[#FAF8F3] ${category === item.value ? "font-semibold text-[#101B32]" : "text-[#5f5663]"}`}>
                   {item.label}
                 </button>
               ))}
@@ -207,71 +209,71 @@ export function Header({
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="absolute left-0 right-0 top-full max-h-[75vh] overflow-auto border-b border-[#e8dfcf] bg-[#fffdfa] px-5 py-3 shadow-lg lg:hidden"
+          className="absolute left-0 right-0 top-full max-h-[75vh] overflow-auto border-b border-[#E4DCCB] bg-[#FAF8F3] px-5 py-3 shadow-lg lg:hidden"
         >
-          <div className="grid grid-cols-2 gap-x-5 border-b border-[#eeeaf0] pb-2">
+          <div className="grid grid-cols-2 gap-x-5 border-b border-[#E5E0D6] pb-2">
             <Link
               to="/"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Home
             </Link>
             <Link
               to="/catalogue"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               All jewellery
             </Link>
             <Link
               to="/about"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Our story
             </Link>
             <Link
               to="/contact"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Contact us
             </Link>
             <Link
               to="/match-finder"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Jewellery match finder
             </Link>
             <Link
               to="/compare"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Compare jewellery
             </Link>
             <Link
               to="/contact?section=appointment"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Book a showroom visit
             </Link>
             <Link
               to="/contact?section=custom-design"
               onClick={() => setMenuOpen(false)}
-              className="py-3 text-sm text-[#43224e]"
+              className="py-3 text-sm text-[#101B32]"
             >
               Custom jewellery studio
             </Link>
           </div>
           <details className="border-b border-[#f0edf0] py-3">
-            <summary className="cursor-pointer text-sm font-medium text-[#43224e]">Shop by category</summary>
+            <summary className="cursor-pointer text-sm font-medium text-[#101B32]">Shop by category</summary>
             <div className="mt-2 grid grid-cols-2 gap-1">
               {categories.filter((item) => item.value !== "all").map((item) => (
-                <button key={item.value} type="button" onClick={() => selectCategory(item.value)} className={`px-2 py-2 text-left text-xs ${category === item.value ? "font-semibold text-[#43224e]" : "text-[#514c53]"}`}>
+                <button key={item.value} type="button" onClick={() => selectCategory(item.value)} className={`px-2 py-2 text-left text-xs ${category === item.value ? "font-semibold text-[#101B32]" : "text-[#494743]"}`}>
                   {item.label}
                 </button>
               ))}
@@ -286,6 +288,42 @@ export function Header({
 export function Footer({ categories, onSelectCategory }: FooterProps) {
   const navigate = useNavigate();
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const footerLogoClicks = useRef<{
+    count: number;
+    firstClickAt: number;
+    timer: ReturnType<typeof setTimeout> | null;
+  }>({ count: 0, firstClickAt: 0, timer: null });
+
+  useEffect(() => () => {
+    if (footerLogoClicks.current.timer) clearTimeout(footerLogoClicks.current.timer);
+  }, []);
+
+  function handleFooterLogoClick() {
+    const state = footerLogoClicks.current;
+    const now = Date.now();
+    if (state.timer) clearTimeout(state.timer);
+
+    if (!state.count || now - state.firstClickAt > 3000) {
+      state.count = 1;
+      state.firstClickAt = now;
+    } else {
+      state.count += 1;
+    }
+
+    if (state.count >= 5 && now - state.firstClickAt <= 3000) {
+      state.count = 0;
+      state.firstClickAt = 0;
+      state.timer = null;
+      navigate("/admin");
+      return;
+    }
+
+    state.timer = setTimeout(() => {
+      state.count = 0;
+      state.firstClickAt = 0;
+      state.timer = null;
+    }, 3000);
+  }
 
   function chooseFooterCategory(value: CatalogueCategory) {
     onSelectCategory(value);
@@ -294,10 +332,10 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
   }
 
   return (
-    <footer className="mt-10 bg-[#241c27] text-white sm:mt-12">
+    <footer className="mt-10 bg-[#101B32] text-white sm:mt-12">
       <div className="mx-auto grid max-w-[1480px] gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.15fr_1.2fr] lg:px-12">
         <div>
-          <Link to="/" className="font-serif text-3xl uppercase tracking-[0.08em] text-[#d1b16c]">
+          <Link to="/" aria-label={`${SHOP_CONFIG.name} home`} className="inline-flex items-center font-serif text-2xl tracking-wide text-[#C5A46D]">
             {SHOP_CONFIG.name}
           </Link>
           <p className="mt-4 max-w-56 text-sm leading-6 text-white/60">
@@ -306,7 +344,7 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
           </p>
         </div>
         <div className="flex flex-col gap-3 text-sm text-white/70">
-          <h2 className="mb-1 text-[10px] font-semibold tracking-[0.18em] text-[#d8c6a1]">
+          <h2 className="mb-1 text-[10px] font-semibold tracking-[0.18em] text-[#C5A46D]">
             EXPLORE
           </h2>
           {categories.filter((item) => !["all", "gold", "diamond"].includes(item.value)).slice(0, 8).map((item) => (
@@ -338,11 +376,11 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
             Custom jewellery studio
           </Link>
           <Link to="/about" className="hover:text-white">
-            About Wattamwar Jewellers
+            About Soul Shine Jewels LLP
           </Link>
         </div>
         <div className="flex flex-col gap-3 text-sm text-white/70">
-          <h2 className="mb-1 text-[10px] font-semibold tracking-[0.18em] text-[#d8c6a1]">
+          <h2 className="mb-1 text-[10px] font-semibold tracking-[0.18em] text-[#C5A46D]">
             VISIT THE SHOWROOM
           </h2>
           {SHOP_CONFIG.phone ? (
@@ -385,7 +423,7 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
           </div>
         </div>
         <div>
-          <h2 className="mb-3 text-[10px] font-semibold tracking-[0.18em] text-[#d8c6a1]">
+          <h2 className="mb-3 text-[10px] font-semibold tracking-[0.18em] text-[#C5A46D]">
             DIRECT ENQUIRIES
           </h2>
           <p className="max-w-sm text-sm leading-6 text-white/60">
@@ -412,7 +450,7 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
             )}
             <Link
               to="/contact"
-              className="inline-flex min-h-11 items-center gap-2 bg-[#d9c8a3] px-4 text-xs text-[#241c27] hover:bg-white"
+              className="inline-flex min-h-11 items-center gap-2 bg-[#d9c8a3] px-4 text-xs text-[#101B32] hover:bg-white"
             >
               WhatsApp enquiry <ArrowUpRight size={15} />
             </Link>
@@ -432,6 +470,16 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
           Privacy policy
         </button>
       </div>
+      <button
+        type="button"
+        onClick={handleFooterLogoClick}
+        aria-label="Soul Shine Jewels LLP logo"
+        className="mx-auto mb-4 mt-1 block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D]"
+      >
+        <span className="px-2 py-3 font-serif text-sm tracking-[0.12em] text-[#C5A46D] transition-colors hover:text-white">
+          Soul Shine Jewels LLP
+        </span>
+      </button>
       {privacyOpen && (
         <div
           role="presentation"
@@ -444,23 +492,23 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="privacy-title"
-            className="relative max-w-lg bg-white p-7 text-[#29242b] shadow-2xl sm:p-10"
+            className="relative max-w-lg bg-white p-7 text-[#252525] shadow-2xl sm:p-10"
           >
             <button
               type="button"
               onClick={() => setPrivacyOpen(false)}
               aria-label="Close privacy policy"
-              className="absolute right-4 top-4 grid size-9 place-items-center text-lg text-[#514c53]"
+              className="absolute right-4 top-4 grid size-9 place-items-center text-lg text-[#494743]"
             >
               ×
             </button>
-            <p className="text-[9px] font-semibold tracking-[0.16em] text-[#846a8e]">
+            <p className="text-[9px] font-semibold tracking-[0.16em] text-[#9F804B]">
               THE FINE PRINT
             </p>
             <h2 id="privacy-title" className="mt-3 font-serif text-3xl">
               Privacy, plainly.
             </h2>
-            <p className="mt-4 text-xs leading-6 text-[#716a75]">
+            <p className="mt-4 text-xs leading-6 text-[#6E6A64]">
               This preview does not store enquiry details. When you choose
               WhatsApp, your enquiry is shared with the showroom through
               WhatsApp. Before launch, replace this notice with the business’s
@@ -469,7 +517,7 @@ export function Footer({ categories, onSelectCategory }: FooterProps) {
             <button
               type="button"
               onClick={() => setPrivacyOpen(false)}
-              className="mt-6 min-h-11 bg-[#43224e] px-5 text-xs text-white"
+              className="mt-6 min-h-11 bg-[#101B32] px-5 text-xs text-white"
             >
               Understood
             </button>

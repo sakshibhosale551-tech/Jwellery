@@ -83,17 +83,17 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
       aria-labelledby="enquiry-heading"
     >
       <div className="grid overflow-hidden border border-[#e9e4ea] md:grid-cols-[0.8fr_1.2fr]">
-        <div className="bg-[#f7f4f8] p-6 sm:p-9">
-          <p className="text-[9px] font-semibold tracking-[0.16em] text-[#846a8e]">
+        <div className="bg-[#F1EBDD] p-6 sm:p-9">
+          <p className="text-[9px] font-semibold tracking-[0.16em] text-[#9F804B]">
             A PERSONAL ENQUIRY
           </p>
           <h2
             id="enquiry-heading"
-            className="mt-3 font-serif text-3xl text-[#29242b]"
+            className="mt-3 font-serif text-3xl text-[#252525]"
           >
             Let’s find your piece.
           </h2>
-          <p className="mt-3 max-w-md text-xs leading-6 text-[#716a75]">
+          <p className="mt-3 max-w-md text-xs leading-6 text-[#6E6A64]">
             Share what caught your eye, or tell us about a custom design you
             have in mind.
           </p>
@@ -101,7 +101,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
             {SHOP_CONFIG.phone ? (
               <a
                 href={`tel:${SHOP_CONFIG.phone.replace(/[^\d+]/g, "")}`}
-                className="flex items-center gap-3 text-[#43224e]"
+                className="flex items-center gap-3 text-[#101B32]"
               >
                 <Phone size={15} />
                 {SHOP_CONFIG.phone}
@@ -109,7 +109,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
             ) : (
               <Link
                 to="/contact"
-                className="flex items-center gap-3 text-[#43224e]"
+                className="flex items-center gap-3 text-[#101B32]"
               >
                 <Phone size={15} />
                 Shop phone number to be provided
@@ -120,7 +120,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                 href={`https://wa.me/${SHOP_CONFIG.whatsapp.replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-[#43224e]"
+                className="flex items-center gap-3 text-[#101B32]"
               >
                 <MessageCircle size={15} />
                 WhatsApp showroom enquiry
@@ -128,16 +128,16 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
             ) : (
               <Link
                 to="/contact"
-                className="flex items-center gap-3 text-[#43224e]"
+                className="flex items-center gap-3 text-[#101B32]"
               >
                 <MessageCircle size={15} />
                 WhatsApp showroom enquiry
               </Link>
             )}
-            <p className="leading-5 text-[#716a75]">
+            <p className="leading-5 text-[#6E6A64]">
               {SHOP_CONFIG.address || "Showroom address to be provided"}
             </p>
-            <p className="text-[#716a75]">
+            <p className="text-[#6E6A64]">
               {SHOP_CONFIG.openingHours || "Please enquire for opening hours"}
             </p>
           </div>
@@ -152,7 +152,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
         </div>
         <div className="p-6 sm:p-9">
           <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+            <label className="grid gap-1.5 text-[11px] text-[#494743]">
               Your name
               <input
                 required
@@ -161,11 +161,11 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                 onChange={(event) =>
                   updateField("name", event.currentTarget.value)
                 }
-                className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+                className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
                 placeholder="Name"
               />
             </label>
-            <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+            <label className="grid gap-1.5 text-[11px] text-[#494743]">
               Phone number
               <input
                 required
@@ -175,11 +175,11 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                 onChange={(event) =>
                   updateField("phone", event.currentTarget.value)
                 }
-                className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+                className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
                 placeholder="Your preferred contact number"
               />
             </label>
-            <label className="grid gap-1.5 text-[11px] text-[#514c53] sm:col-span-2">
+            <label className="grid gap-1.5 text-[11px] text-[#494743] sm:col-span-2">
               Interested in
               <select
                 value={product?.id || fields.interest}
@@ -187,7 +187,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                   updateField("interest", event.currentTarget.value)
                 }
                 disabled={Boolean(product)}
-                className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+                className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
               >
                 <option value="">Choose a piece or collection</option>
                 <option value="Custom jewellery enquiry">
@@ -200,7 +200,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                 ))}
               </select>
             </label>
-            <label className="grid gap-1.5 text-[11px] text-[#514c53] sm:col-span-2">
+            <label className="grid gap-1.5 text-[11px] text-[#494743] sm:col-span-2">
               Message
               <textarea
                 rows={3}
@@ -208,20 +208,20 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
                 onChange={(event) =>
                   updateField("message", event.currentTarget.value)
                 }
-                className="resize-y border-b border-[#dcd6de] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#43224e]"
+                className="resize-y border-b border-[#D7D0C4] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#101B32]"
                 placeholder="What would you like to know?"
               />
             </label>
             <button
               type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#43224e] px-5 text-xs font-medium text-white hover:bg-[#573566] sm:col-span-2 sm:justify-self-start"
+              className="inline-flex min-h-12 items-center justify-center gap-2 bg-[#101B32] px-5 text-xs font-medium text-white hover:bg-[#34435B] sm:col-span-2 sm:justify-self-start"
             >
               Prepare enquiry <MessageCircle size={15} />
             </button>
           </form>
           {submitted && (
             <div
-              className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#eeeaf0] pt-4"
+              className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#E5E0D6] pt-4"
               role="status"
             >
               <p className="text-xs leading-5 text-[#5d5661]">
@@ -232,7 +232,7 @@ export function EnquiryForm({ products, product }: EnquiryFormProps) {
               <button
                 type="button"
                 onClick={copyEnquiry}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#43224e]"
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#101B32]"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 {copied ? "Copied" : "Copy enquiry"}

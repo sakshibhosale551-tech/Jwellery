@@ -1,7 +1,7 @@
 import type { CategoryOption, PriceRange, ShopConfig } from "./types";
 
 export const SHOP_CONFIG: ShopConfig = {
-  name: "Wattamwar Jewellers",
+  name: "Soul Shine Jewels LLP",
   currency: "INR",
   phone: "",
   whatsapp: "",

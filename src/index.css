@@ -1,10 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", sans-serif;
+}
 
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #29242b;
-  background: #fcfaf7;
+  color: #252525;
+  background: #FAF8F3;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,7 +28,7 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #fcfaf7;
+  background: #FAF8F3;
   overflow-x: clip;
 }
 
@@ -44,13 +49,13 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #927a9c;
+  outline: 2px solid #C5A46D;
   outline-offset: 3px;
 }
 
 ::selection {
   color: #fff;
-  background: #43224e;
+  background: #101B32;
 }
 
 .product-detail-image {
@@ -66,6 +71,16 @@ select:focus-visible {
 
 .product-thumb {
   aspect-ratio: 1;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
 }
 
 .category-scroll {

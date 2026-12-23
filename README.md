@@ -1,4 +1,4 @@
-# Wattamwar Jewellers
+# Soul Shine Jewels LLP
 
 A React and TypeScript jewellery storefront with a MongoDB-backed catalogue, customer accounts, saved cart and unpaid order requests. Online payment is not configured; checkout never represents an order as paid.
 
@@ -31,7 +31,7 @@ For static hosting, set the provider's build command to `npm run build:demo` and
 
 Do not use the regular `npm run build` command for this demo deployment: it intentionally leaves demo mode off and builds the MongoDB-backed production storefront. The Match Finder and every other customer catalogue page share the catalogue hook, so a bundle built in regular mode will request the API on those pages.
 
-Deploy the generated `dist/` folder to Vercel or any static host. The committed `.env.demo` contains only the public `VITE_DEMO_MODE=true` switch. Demo products are sourced from `src/data/products.ts` through `src/data/demo-catalogue.ts`; they are shown with a persistent notice that their product details and prices are illustrative and unverified. The static demo intentionally does not offer Admin login; admin authentication remains available only through the separately configured MongoDB backend. The project also contains local Wattamwar jewellery photos in `public/`, which are registered as representative images in the MongoDB gallery by the demo seed.
+Deploy the generated `dist/` folder to Vercel or any static host. The committed `.env.demo` contains only the public `VITE_DEMO_MODE=true` switch. Demo products are sourced from `src/data/products.ts` through `src/data/demo-catalogue.ts`; they are shown with a persistent notice that their product details and prices are illustrative and unverified. The static demo intentionally does not offer Admin login; admin authentication remains available only through the separately configured MongoDB backend. The project also contains local Soul Shine Jewels LLP jewellery photos in `public/`, which are registered as representative images in the MongoDB gallery by the demo seed.
 
 ## Vercel redeployment
 

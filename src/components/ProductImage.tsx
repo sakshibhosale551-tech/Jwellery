@@ -22,7 +22,7 @@ export function ProductImage({
   return (
     <div className={`relative ${className}`}>
       {imageFailed ? (
-        <div className="grid size-full place-items-center bg-gradient-to-br from-[#f8f5f0] to-[#eee8ef] text-[#816c87]" role="img" aria-label={`${alt}: image unavailable`}>
+        <div className="grid size-full place-items-center bg-[#F1EBDD] text-[#9F804B]" role="img" aria-label={`${alt}: image unavailable`}>
           <span className="flex flex-col items-center gap-2 text-center text-[10px] tracking-wide">
             <Gem size={24} strokeWidth={1.25} aria-hidden="true" />
             Image unavailable

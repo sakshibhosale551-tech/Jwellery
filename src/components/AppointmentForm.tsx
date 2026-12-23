@@ -74,34 +74,34 @@ export function AppointmentForm() {
       aria-labelledby="visit-request-title"
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center bg-[#f4eff6] text-[#654c70]">
+        <span className="grid size-10 shrink-0 place-items-center bg-[#F1EBDD] text-[#101B32]">
           <CalendarDays size={18} />
         </span>
         <div>
           <h2
             id="visit-request-title"
-            className="font-serif text-2xl text-[#29242b]"
+            className="font-serif text-2xl text-[#252525]"
           >
             Book a showroom visit
           </h2>
-          <p className="mt-1 text-xs leading-5 text-[#716a75]">
+          <p className="mt-1 text-xs leading-5 text-[#6E6A64]">
             Send a preferred date and time. The showroom must confirm
             availability before your visit is booked.
           </p>
         </div>
       </div>
       <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Your name
           <input
             required
             autoComplete="name"
             value={fields.name}
             onChange={(event) => update("name", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Phone number
           <input
             required
@@ -109,10 +109,10 @@ export function AppointmentForm() {
             autoComplete="tel"
             value={fields.phone}
             onChange={(event) => update("phone", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Preferred date
           <input
             required
@@ -120,39 +120,39 @@ export function AppointmentForm() {
             min={localToday()}
             value={fields.date}
             onChange={(event) => update("date", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53]">
+        <label className="grid gap-1.5 text-[11px] text-[#494743]">
           Preferred time
           <input
             required
             type="time"
             value={fields.time}
             onChange={(event) => update("time", event.currentTarget.value)}
-            className="h-11 border-b border-[#dcd6de] bg-transparent px-1 text-sm outline-none focus:border-[#43224e]"
+            className="h-11 border-b border-[#D7D0C4] bg-transparent px-1 text-sm outline-none focus:border-[#101B32]"
           />
         </label>
-        <label className="grid gap-1.5 text-[11px] text-[#514c53] sm:col-span-2">
+        <label className="grid gap-1.5 text-[11px] text-[#494743] sm:col-span-2">
           What would you like to discuss?
           <textarea
             rows={2}
             value={fields.note}
             onChange={(event) => update("note", event.currentTarget.value)}
-            className="resize-y border-b border-[#dcd6de] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#43224e]"
+            className="resize-y border-b border-[#D7D0C4] bg-transparent px-1 py-2 text-sm outline-none focus:border-[#101B32]"
             placeholder="Optional"
           />
         </label>
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#43224e] px-5 text-xs text-white sm:justify-self-start"
+          className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#101B32] px-5 text-xs text-white sm:justify-self-start"
         >
           Prepare visit request <CalendarDays size={15} />
         </button>
         {!SHOP_CONFIG.whatsapp && (
           <Link
             to="/contact"
-            className="inline-flex min-h-11 items-center gap-2 text-xs text-[#43224e] sm:justify-self-start"
+            className="inline-flex min-h-11 items-center gap-2 text-xs text-[#101B32] sm:justify-self-start"
           >
             <Phone size={14} />
             Showroom contact details are pending
@@ -161,7 +161,7 @@ export function AppointmentForm() {
       </form>
       {submitted && (
         <div
-          className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#eeeaf0] pt-4"
+          className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#E5E0D6] pt-4"
           role="status"
         >
           <p className="text-xs leading-5 text-[#5d5661]">
@@ -172,7 +172,7 @@ export function AppointmentForm() {
           <button
             type="button"
             onClick={copyRequest}
-            className="inline-flex items-center gap-1.5 text-[11px] text-[#43224e]"
+            className="inline-flex items-center gap-1.5 text-[11px] text-[#101B32]"
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? "Copied" : "Copy request"}

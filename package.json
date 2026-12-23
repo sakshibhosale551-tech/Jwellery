@@ -9,6 +9,7 @@
     "server:dev": "node --watch server/index.js",
     "admin:create": "node server/scripts/create-admin.js",
     "admin:password": "node server/scripts/set-admin-password.js",
+    "admin:credentials": "node server/scripts/update-admin-credentials.js",
     "catalogue:import-samples": "node server/scripts/import-sample-catalogue.js",
     "catalogue:seed-categories": "node server/scripts/seed-categories.js",
     "catalogue:seed-demo": "node server/scripts/seed-demo-products.js",
