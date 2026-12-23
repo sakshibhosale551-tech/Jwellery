@@ -1,8 +1,12 @@
 {
   "framework": "vite",
-  "buildCommand": "VITE_DEMO_MODE=true npm run build:demo",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://wattamwar-jewellers-api.onrender.com/api/$1"
+    },
     {
       "source": "/((?!api/|assets/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
