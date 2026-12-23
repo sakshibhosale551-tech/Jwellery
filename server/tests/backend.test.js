@@ -261,6 +261,35 @@ test("admin routes reject anonymous and invalid-origin requests", async () => {
     .expect(403);
 });
 
+test("production and localhost origins can call the API without wildcard CORS", async () => {
+  const app = createApp({
+    ProductModel: {},
+    CategoryModel: {},
+    AdminUserModel: { findOne: async () => null },
+    jwtSecret,
+    cookieName,
+    clientOrigin: origin,
+    storage: { configured: false },
+  });
+
+  for (const allowedOrigin of [origin, "http://127.0.0.1:5173", "https://jwellery-gray.vercel.app"]) {
+    await request(app)
+      .options("/api/auth/login")
+      .set("Origin", allowedOrigin)
+      .set("Access-Control-Request-Method", "POST")
+      .set("Access-Control-Request-Headers", "content-type")
+      .expect(204)
+      .expect("Access-Control-Allow-Origin", allowedOrigin)
+      .expect("Access-Control-Allow-Credentials", "true");
+    await request(app)
+      .post("/api/auth/login")
+      .set("Origin", allowedOrigin)
+      .send({ email: "invalid", password: "not-a-real-password" })
+      .expect(400)
+      .expect("Access-Control-Allow-Origin", allowedOrigin);
+  }
+});
+
 test("new admin modules stay protected and checkout rejects invalid submissions", async () => {
   const app = createApp({
     ProductModel: {}, CategoryModel: {}, AdminUserModel: { findOne: async () => null },

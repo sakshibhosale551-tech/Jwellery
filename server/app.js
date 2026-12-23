@@ -40,12 +40,18 @@ export function createApp({
   clientOrigin = config.CLIENT_ORIGIN,
 } = {}) {
   const app = express();
+  const allowedClientOrigins = [...new Set([
+    clientOrigin,
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://jwellery-gray.vercel.app",
+  ])];
   app.disable("x-powered-by");
   app.use(helmet());
-  app.use(cors({ origin: clientOrigin, credentials: true }));
+  app.use(cors({ origin: allowedClientOrigins, credentials: true }));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
-  app.use("/api", enforceBrowserOrigin(clientOrigin));
+  app.use("/api", enforceBrowserOrigin(allowedClientOrigins));
 
   app.get("/api/health", (_req, res) => {
     const databaseConnected = mongoose.connection.readyState === 1;

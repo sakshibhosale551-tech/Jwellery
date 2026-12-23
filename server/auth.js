@@ -53,10 +53,11 @@ export function createOptionalCustomer({ Customer, jwtSecret, cookieName }) {
   };
 }
 
-export function enforceBrowserOrigin(clientOrigin) {
+export function enforceBrowserOrigin(clientOrigins) {
+  const allowedOrigins = new Set(Array.isArray(clientOrigins) ? clientOrigins : [clientOrigins]);
   return function checkOrigin(req, _res, next) {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
-    if (req.get("origin") !== clientOrigin) {
+    if (!allowedOrigins.has(req.get("origin"))) {
       return next(new HttpError(403, "Request origin is not allowed."));
     }
     next();
