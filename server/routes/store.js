@@ -13,8 +13,9 @@ export function createStoreRouter({ Product, Order, NewsletterSubscriber, Custom
     const parsed = orderSchema.safeParse(req.body);
     if (!parsed.success) throw new HttpError(400, "Check the customer details and items in your order.");
     const input = parsed.data;
-    const ids = input.items.map((item) => item.productId);
-    if (new Set(ids).size !== ids.length) throw new HttpError(400, "Remove duplicate product rows before placing the order.");
+    const lineKeys = input.items.map((item) => `${item.productId}:${item.size}`);
+    if (new Set(lineKeys).size !== lineKeys.length) throw new HttpError(400, "Remove duplicate product and size rows before placing the order.");
+    const ids = [...new Set(input.items.map((item) => item.productId))];
     const products = await Product.find({ _id: { $in: ids }, isPublished: true, isSample: { $ne: true }, availability: true }).lean();
     if (products.length !== ids.length) throw new HttpError(409, "One or more selected products are no longer available.");
     const byId = new Map(products.map((item) => [String(item._id), item]));
