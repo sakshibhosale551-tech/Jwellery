@@ -128,12 +128,13 @@ function StoreApp() {
   }, [recentIds]);
   useEffect(() => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* Keep the in-memory cart for this session. */ } }, [cart]);
 
-  const addToCart = useCallback((product: import("./types").Product, size: string) => {
+  const addToCart = useCallback((product: import("./types").Product, size: string, requestedQuantity = 1) => {
     if (product.isSample || !product.price || (product.stockQuantity ?? 0) < 1) return;
+    const quantity = Number.isInteger(requestedQuantity) ? Math.max(1, Math.min(requestedQuantity, product.stockQuantity ?? 1)) : 1;
     setCart((current) => {
       const index = current.findIndex((line) => line.productId === product.id && line.size === size);
-      if (index < 0) return [...current, { productId: product.id, quantity: 1, size }];
-      return current.map((line, i) => i === index ? { ...line, quantity: Math.min((product.stockQuantity ?? 1), line.quantity + 1) } : line);
+      if (index < 0) return [...current, { productId: product.id, quantity, size }];
+      return current.map((line, i) => i === index ? { ...line, quantity: Math.min((product.stockQuantity ?? 1), line.quantity + quantity) } : line);
     });
   }, []);
 
@@ -178,9 +179,9 @@ function StoreApp() {
 
   return (
     <>
-      <Announcement message={storeContent?.announcement} />
+      <Announcement />
       {DEMO_MODE && (
-        <aside className="border-b border-[#dfd0ad] bg-[#F1EBDD] px-4 py-2.5 text-center text-[11px] leading-5 text-[#5e4b29]" role="status">
+        <aside className="border-b border-[#C6A46A] bg-[#EFE7DA] px-4 py-2.5 text-center text-[11px] leading-5 text-[#44352F]" role="status">
           <strong>Static demo catalogue.</strong> Product names, images, details, and prices are illustrative only and do not represent verified showroom inventory or current prices.
         </aside>
       )}
@@ -194,13 +195,13 @@ function StoreApp() {
         onSearchSubmit={submitSearch}
         onSelectCategory={selectCategory}
       />
-      {!DEMO_MODE && catalogueLoading && <p role="status" className="px-4 py-1.5 text-center text-xs text-[#6E6A64]">Loading published jewellery…</p>}
+      {!DEMO_MODE && catalogueLoading && <p role="status" className="px-4 py-1.5 text-center text-xs text-[#81746B]">Loading published jewellery…</p>}
       {!DEMO_MODE && catalogueError && (
-        <div role="alert" className="border-b border-[#eadfca] bg-[#fbf8f1] px-4 py-2">
+        <div role="alert" className="border-b border-[#E4D9C5] bg-[#F7F3EB] px-4 py-2">
           <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-          <p className="font-serif text-sm text-[#101B32]">We’re having trouble opening the collection.</p>
-          <p className="text-[11px] text-[#6E6A64]">{catalogueError}</p>
-          <button type="button" onClick={() => void refreshCatalogue()} disabled={catalogueLoading} className="inline-flex min-h-8 items-center border border-[#C5A46D] px-3 text-[10px] font-medium text-[#101B32] transition-colors hover:bg-white disabled:opacity-60">
+          <p className="font-serif text-sm text-[#35151E]">We’re having trouble opening the collection.</p>
+          <p className="text-[11px] text-[#81746B]">{catalogueError}</p>
+          <button type="button" onClick={() => void refreshCatalogue()} disabled={catalogueLoading} className="inline-flex min-h-8 items-center border border-[#C6A46A] px-3 text-[10px] font-medium text-[#35151E] transition-colors hover:bg-[#F7F3EB] disabled:opacity-60">
             {catalogueLoading ? "Trying again…" : "Try again"}
           </button>
           </div>
@@ -308,9 +309,9 @@ function StoreApp() {
           path="/admin"
           element={DEMO_MODE ? (
             <section className="mx-auto my-16 max-w-2xl px-6 text-center">
-              <p className="text-[10px] font-semibold tracking-[0.2em] text-[#92753e]">STATIC DEMO</p>
-              <h1 className="mt-3 font-serif text-3xl text-[#101B32]">Admin access is unavailable here</h1>
-              <p className="mt-4 text-sm leading-7 text-[#6E6A64]">The demo uses local illustrative catalogue data. Admin login and management remain protected by the MongoDB backend and are available only when that backend is configured.</p>
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-[#C6A46A]">STATIC DEMO</p>
+              <h1 className="mt-3 font-serif text-3xl text-[#35151E]">Admin access is unavailable here</h1>
+              <p className="mt-4 text-sm leading-7 text-[#81746B]">The demo uses local illustrative catalogue data. Admin login and management remain protected by the MongoDB backend and are available only when that backend is configured.</p>
             </section>
           ) : <AdminPage onCatalogueChanged={refreshCatalogue} />}
         />

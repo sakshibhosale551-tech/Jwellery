@@ -9,6 +9,7 @@ const uploads = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 
   cb(null, true);
 } });
 function validId(id) { if (!mongoIdSchema.safeParse(id).success) throw new HttpError(400, "Invalid record identifier."); }
+function escapeRegex(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
 export function createAdminOperationsRouter({ Product, Category, Order, Customer, GalleryItem, StoreContent, requireAdmin, storage }) {
   const router = Router();
@@ -22,7 +23,7 @@ export function createAdminOperationsRouter({ Product, Category, Order, Customer
     res.json({ products, categories, orders, customers, lowStock, paidRevenue: revenue[0]?.total ?? 0 });
   });
   router.get("/orders", async (req, res) => {
-    const q = String(req.query.q ?? "").trim().slice(0, 100);
+    const q = escapeRegex(String(req.query.q ?? "").trim().slice(0, 100));
     const filter = q ? { $or: [{ orderNumber: { $regex: q, $options: "i" } }, { email: { $regex: q, $options: "i" } }, { customerName: { $regex: q, $options: "i" } }] } : {};
     res.json({ items: await Order.find(filter).sort({ createdAt: -1 }).limit(250).lean() });
   });
@@ -46,7 +47,7 @@ export function createAdminOperationsRouter({ Product, Category, Order, Customer
     res.json({ order });
   });
   router.get("/customers", async (req, res) => {
-    const q = String(req.query.q ?? "").trim().slice(0, 100);
+    const q = escapeRegex(String(req.query.q ?? "").trim().slice(0, 100));
     const filter = q ? { $or: [{ name: { $regex: q, $options: "i" } }, { email: { $regex: q, $options: "i" } }, { phone: { $regex: q, $options: "i" } }] } : {};
     const rows = await Customer.find(filter).select("name email phone isActive lastLoginAt createdAt").sort({ createdAt: -1 }).limit(250).lean();
     res.json({ items: rows });

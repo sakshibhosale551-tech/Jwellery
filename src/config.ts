@@ -1,14 +1,19 @@
 import type { CategoryOption, PriceRange, ShopConfig } from "./types";
 
 export const SHOP_CONFIG: ShopConfig = {
-  name: "Soul Shine Jewels LLP",
+  name: "Wattamwar Jewellers",
+  businessName: "Pralhadrao Bheemrao Wattamwar Jewellers",
   currency: "INR",
-  phone: "",
+  phone: "9975372448",
+  contactPersons: [
+    { name: "Sachin Wattamwar", phone: "9975372448" },
+    { name: "Sagar Wattamwar", phone: "8623869704" },
+  ],
   whatsapp: "",
   address: "",
   openingHours: "",
   mapEmbedUrl: "",
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/wattamwar_jewellers/",
   facebookUrl: "",
 };
 

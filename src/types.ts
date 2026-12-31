@@ -39,8 +39,10 @@ export interface Product {
 
 export interface ShopConfig {
   name: string;
+  businessName: string;
   currency: string;
   phone: string;
+  contactPersons: Array<{ name: string; phone: string }>;
   whatsapp: string;
   address: string;
   openingHours: string;
